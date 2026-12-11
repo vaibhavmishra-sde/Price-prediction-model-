@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Predict Your Car Price — MotorValue Calculator{% endblock %}
+
+{% block content %}
+  <!-- Page Header -->
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="{{ url_for('home') }}">Home</a>
+        <span>/</span>
+        <span>Predict Car Price</span>
+      </div>
+      <h1 class="page-title">Predict Your Car’s Resale Price</h1>
+      <p class="page-subtitle">
+        Select a quick sample vehicle or enter your car’s specifications below to generate an instant valuation report.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Price Calculator Section -->
+  <section class="calculator-section" id="calculator">
+    <div class="container">
+      <!-- Sample Car Presets -->
+      <div class="preset-row" aria-label="Sample vehicle presets">
+        <span class="preset-heading"><i data-lucide="sparkles"></i> Quick Fill:</span>
+        <button type="button" class="preset-btn" data-preset="swift">Maruti Swift VXi (2019)</button>
+        <button type="button" class="preset-btn" data-preset="creta">Hyundai Creta SX (2020)</button>
+        <button type="button" class="preset-btn" data-preset="city">Honda City ZX (2021)</button>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- Input Form Card -->
+        <div class="card form-panel">
+          <div class="panel-header">
+            <h3>Vehicle Specifications</h3>
+            <span class="panel-badge">All fields required</span>
+          </div>
+
+          <form id="form" novalidate>
+            <div class="inputs-grid">
+              <label class="field">
+                <span class="field-label">Year of Purchase</span>
+                <input type="number" name="year" min="1990" max="{{ current_year }}" placeholder="e.g. 2019" required>
+                <span class="field-note">1990 – {{ current_year }}</span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Present Showroom Price (Lakhs ₹)</span>
+                <input type="number" name="present_price" step="0.01" min="0.1" placeholder="e.g. 9.50" required>
+                <span class="field-note">Current ex-showroom price</span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Kilometers Driven</span>
+                <input type="number" name="kms_driven" min="0" placeholder="e.g. 42000" required>
+                <span class="field-note">Total odometer reading</span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Previous Owners</span>
+                <input type="number" name="owner" min="0" max="5" value="0" required>
+                <span class="field-note">0 = First owner</span>
+              </label>
+            </div>
+
+            <!-- Segmented Controls synced with form inputs -->
+            <div class="segmented-group">
+              <div class="seg-block">
+                <span class="field-label">Fuel Type</span>
+                <div class="seg-pills" data-target="fuel_type">
+                  <button type="button" class="seg-pill active" data-value="Petrol">Petrol</button>
+                  <button type="button" class="seg-pill" data-value="Diesel">Diesel</button>
+                  <button type="button" class="seg-pill" data-value="CNG">CNG</button>
+                </div>
+                <input type="hidden" name="fuel_type" value="Petrol">
+              </div>
+
+              <div class="seg-block">
+                <span class="field-label">Seller Type</span>
+                <div class="seg-pills" data-target="seller_type">
+                  <button type="button" class="seg-pill active" data-value="Dealer">Dealer</button>
+                  <button type="button" class="seg-pill" data-value="Individual">Individual</button>
+                </div>
+                <input type="hidden" name="seller_type" value="Dealer">
+              </div>
+
+              <div class="seg-block">
+                <span class="field-label">Transmission</span>
+                <div class="seg-pills" data-target="transmission">
+                  <button type="button" class="seg-pill active" data-value="Manual">Manual</button>
+                  <button type="button" class="seg-pill" data-value="Automatic">Automatic</button>
+                </div>
+                <input type="hidden" name="transmission" value="Manual">
+              </div>
+            </div>
+
+            <button type="submit" id="btn" class="btn btn-primary btn-lg btn-block">
+              <i data-lucide="gauge"></i>
+              <span id="btnText">Get Resale Valuation</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Valuation Report Card -->
+        <div class="card report-panel">
+          <div id="resultPlaceholder" class="report-empty">
+            <div class="empty-icon">
+              <i data-lucide="file-bar-chart-2"></i>
+            </div>
+            <h3>Valuation Report</h3>
+            <p>
+              Fill in your car’s details on the left or choose a quick-fill preset above to view:
+            </p>
+            <ul class="empty-checklist">
+              <li><i data-lucide="check"></i> Estimated selling price in ₹ Lakh &amp; INR</li>
+              <li><i data-lucide="check"></i> Fair vs. Excellent condition price range</li>
+              <li><i data-lucide="check"></i> Value retention &amp; 5-year depreciation chart</li>
+            </ul>
+          </div>
+
+          <div id="result" class="report-content" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

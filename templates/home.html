@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}MotorValue — Home &amp; Car Price Predictor Introduction{% endblock %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span>
+          <span>Used Car Valuation &bull; India</span>
+        </div>
+
+        <h1 class="hero-title">
+          Check what your car is <span class="title-highlight">really worth</span> before you buy or sell.
+        </h1>
+
+        <p class="hero-lead">
+          Welcome to <strong>MotorValue</strong>. Enter your vehicle’s purchase year, showroom price,
+          mileage, and specs to get an instant, data-backed resale estimate in Lakhs (₹) along with a
+          5-year depreciation projection.
+        </p>
+
+        <div class="hero-cta">
+          <a href="{{ url_for('calculator') }}" class="btn btn-primary btn-lg">
+            <i data-lucide="calculator"></i>
+            <span>Predict Your Car Price</span>
+          </a>
+          <a href="#introduction" class="btn btn-outline btn-lg">
+            <span>Read Introduction</span>
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <strong class="mono">7 Factors</strong>
+            <span>Age, mileage, fuel &amp; more</span>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <strong class="mono">₹ Lakh &amp; INR</strong>
+            <span>Exact formatted output</span>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <strong class="mono">5-Year Curve</strong>
+            <span>Projected value retention</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-image-frame">
+          <img
+            src="{{ url_for('static', filename='images/hero-car.jpg') }}"
+            alt="Modern compact SUV studio profile"
+            class="hero-car-img"
+          >
+          <div class="floating-quote-card">
+            <div class="fq-top">
+              <span class="fq-badge">Sample Valuation</span>
+              <span class="fq-year mono">2020 Model</span>
+            </div>
+            <div class="fq-model">Compact Diesel SUV &bull; 35,000 km</div>
+            <div class="fq-price mono">₹ 10.42 Lakh</div>
+            <div class="fq-meta">Retains ~70% of showroom value</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction Section -->
+  <section class="intro-section" id="introduction">
+    <div class="container">
+      <div class="intro-grid card">
+        <div class="intro-left">
+          <span class="section-eyebrow">Platform Introduction</span>
+          <h2 class="section-title">Why Predict Your Car’s Resale Value?</h2>
+          <p>
+            Buying or selling a pre-owned car in India often involves guesswork, inconsistent dealer quotes,
+            and unclear depreciation numbers. MotorValue gives both buyers and sellers an objective,
+            machine-learning-backed baseline price in seconds.
+          </p>
+          <p>
+            Our model is trained on real Indian used-car market transactions, accounting for vehicle age,
+            ex-showroom price, odometer reading, fuel type, transmission, seller type, and ownership history.
+          </p>
+          <div class="intro-actions">
+            <a href="{{ url_for('calculator') }}" class="btn btn-primary btn-lg">
+              <i data-lucide="arrow-right"></i>
+              <span>Open Price Predictor</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="intro-features">
+          <div class="intro-feat-item">
+            <div class="if-icon"><i data-lucide="gauge"></i></div>
+            <div>
+              <h4>Instant Valuation in ₹ Lakhs</h4>
+              <p>Get both the resale price in Lakhs and the exact rounded Indian Rupee figure immediately.</p>
+            </div>
+          </div>
+          <div class="intro-feat-item">
+            <div class="if-icon"><i data-lucide="sliders-horizontal"></i></div>
+            <div>
+              <h4>Fair-to-Excellent Range</h4>
+              <p>See realistic upper and lower negotiation bounds based on vehicle condition.</p>
+            </div>
+          </div>
+          <div class="intro-feat-item">
+            <div class="if-icon"><i data-lucide="line-chart"></i></div>
+            <div>
+              <h4>5-Year Depreciation Forecast</h4>
+              <p>Visualize how your car’s resale value is projected to evolve over the next four years.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Trends Section -->
+  <section class="trends-section" id="trends">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Market Benchmarks</span>
+          <h2 class="section-title">What Shapes Used Car Prices in India</h2>
+        </div>
+        <p class="section-sub">Key market dynamics reflected in our regression pricing model.</p>
+      </div>
+
+      <div class="trends-grid">
+        <article class="card trend-card">
+          <div class="trend-icon"><i data-lucide="trending-down"></i></div>
+          <h3>First 3-Year Depreciation</h3>
+          <p>Cars typically lose 20–30% of their showroom value in the first three years, after which the curve flattens out.</p>
+        </article>
+
+        <article class="card trend-card">
+          <div class="trend-icon"><i data-lucide="fuel"></i></div>
+          <h3>Diesel &amp; Automatic Demand</h3>
+          <p>Diesel SUVs and automatic city cars generally command stronger resale retention due to high buyer demand.</p>
+        </article>
+
+        <article class="card trend-card">
+          <div class="trend-icon"><i data-lucide="route"></i></div>
+          <h3>Odometer Sweet Spot</h3>
+          <p>Vehicles under 50,000 km with documented service records consistently sell near the top of their price bracket.</p>
+        </article>
+
+        <article class="card trend-card">
+          <div class="trend-icon"><i data-lucide="users"></i></div>
+          <h3>Single-Owner Advantage</h3>
+          <p>First-owner cars (0 previous owners) attract faster buyer trust and higher offers than multi-owner listings.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depreciation Guide / Methodology -->
+  <section class="guide-section" id="guide">
+    <div class="container">
+      <div class="guide-box card">
+        <div class="guide-left">
+          <span class="section-eyebrow">Valuation Methodology</span>
+          <h2 class="section-title">How Your Estimate Is Calculated</h2>
+          <p>
+            Instead of flat percentage guesswork, MotorValue uses a log-transformed regression pipeline
+            trained on historical Indian car sales data.
+          </p>
+        </div>
+        <div class="guide-steps">
+          <div class="g-step">
+            <span class="g-num mono">01</span>
+            <div>
+              <h4>Age &amp; Log-Scaled Price</h4>
+              <p>Computes exact vehicle age against {{ current_year }} and normalizes showroom price on a logarithmic scale.</p>
+            </div>
+          </div>
+          <div class="g-step">
+            <span class="g-num mono">02</span>
+            <div>
+              <h4>Mileage &amp; Spec Encoding</h4>
+              <p>Weights odometer usage alongside fuel type, transmission, seller channel, and ownership count.</p>
+            </div>
+          </div>
+          <div class="g-step">
+            <span class="g-num mono">03</span>
+            <div>
+              <h4>Calibrated Market Output</h4>
+              <p>Outputs the expected selling price in Lakhs (₹), rounded INR, and a realistic condition spread.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section" id="faq">
+    <div class="container faq-wrap">
+      <div class="section-head center">
+        <span class="section-eyebrow">Support &amp; Clarity</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>What should I enter for "Present Showroom Price"?</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <p>Enter the current ex-showroom price of the equivalent new model in Lakhs of Rupees (for example, 9.5 for ₹9,50,000).</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>What does "0" mean in Previous Owners?</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <p>0 means you are the first owner who bought the car brand new. Enter 1 if you are the second owner, 2 for third owner, etc.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Why is a price range shown alongside the estimate?</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <p>Physical condition, tire wear, insurance validity, and city-level demand can shift final sale prices by roughly ±6% around the baseline estimate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MotorValue — Used Car Price Predictor (India){% endblock %}</title>
+  <meta name="description" content="Get an accurate used car resale valuation in Lakhs and INR. Compare fair market price, retention rate, and 5-year depreciation.">
+
+  <!-- Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (UI), IBM Plex Mono (Prices/Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Libraries: Lucide Icons, Chart.js, GSAP -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span>Indian Used Car Valuation Index &bull; Updated {{ current_year }}</span>
+      <span class="utility-right">
+        <i data-lucide="shield-check"></i>
+        Instant INR &amp; Lakh Estimates &bull; No Sign-up Required
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('home') }}" class="brand" aria-label="MotorValue Home">
+        <span class="brand-mark">
+          <i data-lucide="car"></i>
+        </span>
+        <span class="brand-wordmark">Motor<span class="brand-accent">Value</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="{{ url_for('home') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a>
+        <a href="{{ url_for('home') }}#introduction" class="nav-link">Introduction</a>
+        <a href="{{ url_for('calculator') }}" class="nav-link {% if active_page == 'calculator' %}active{% endif %}">Predict Car Price</a>
+        <a href="{{ url_for('home') }}#trends" class="nav-link">Market Trends</a>
+        <a href="{{ url_for('home') }}#faq" class="nav-link">FAQs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="{{ url_for('calculator') }}" class="btn btn-primary btn-sm">
+          <span>Predict Your Car Price</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="{{ url_for('home') }}" class="brand">
+          <span class="brand-mark"><i data-lucide="car"></i></span>
+          <span class="brand-wordmark">Motor<span class="brand-accent">Value</span></span>
+        </a>
+        <p class="footer-desc">
+          Transparent used car resale valuation for Indian buyers and sellers. All figures in Indian Rupees (₹).
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('home') }}#introduction">Introduction</a>
+        <a href="{{ url_for('calculator') }}">Predict Your Car Price</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="{{ url_for('home') }}#trends">Market Trends</a>
+        <a href="{{ url_for('home') }}#guide">Depreciation Guide</a>
+        <a href="{{ url_for('home') }}#faq">FAQs</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; {{ current_year }} MotorValue. Built with Flask &amp; Scikit-Learn.</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

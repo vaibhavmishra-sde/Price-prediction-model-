@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotorValue — Used Car Resale Price Calculator (India)</title>
+  <meta name="description" content="Get an accurate used car resale valuation in Lakhs and INR. Compare fair market price, retention rate, and 5-year depreciation.">
+
+  <!-- Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (UI), IBM Plex Mono (Prices/Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Libraries: Lucide Icons, Chart.js, GSAP -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Top Utility Strip -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span>Indian Used Car Valuation Index &bull; Updated {{ current_year }}</span>
+      <span class="utility-right">
+        <i data-lucide="shield-check"></i>
+        Instant INR &amp; Lakh Estimates &bull; No Sign-up Required
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="MotorValue Home">
+        <span class="brand-mark">
+          <i data-lucide="car"></i>
+        </span>
+        <span class="brand-wordmark">Motor<span class="brand-accent">Value</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#top" class="nav-link">Home</a>
+        <a href="#calculator" class="nav-link">Price Calculator</a>
+        <a href="#trends" class="nav-link">Market Trends</a>
+        <a href="#guide" class="nav-link">Depreciation Guide</a>
+        <a href="#faq" class="nav-link">FAQs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#calculator" class="btn btn-primary btn-sm">
+          <span>Check Car Value</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="kicker-dot"></span>
+            <span>Used Car Valuation &bull; India</span>
+          </div>
+
+          <h1 class="hero-title">
+            Check what your car is <span class="title-highlight">really worth</span> before you buy or sell.
+          </h1>
+
+          <p class="hero-lead">
+            Enter your vehicle’s purchase year, showroom price, mileage, and specs to get an instant,
+            data-backed resale estimate in Lakhs (₹) along with a 5-year depreciation projection.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#calculator" class="btn btn-primary btn-lg">
+              <i data-lucide="calculator"></i>
+              <span>Calculate Resale Value</span>
+            </a>
+            <a href="#trends" class="btn btn-outline btn-lg">
+              <span>Explore Market Trends</span>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <strong class="mono">7 Factors</strong>
+              <span>Age, mileage, fuel &amp; more</span>
+            </div>
+            <div class="trust-sep"></div>
+            <div class="trust-item">
+              <strong class="mono">₹ Lakh &amp; INR</strong>
+              <span>Exact formatted output</span>
+            </div>
+            <div class="trust-sep"></div>
+            <div class="trust-item">
+              <strong class="mono">5-Year Curve</strong>
+              <span>Projected value retention</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img
+              src="{{ url_for('static', filename='images/hero-car.jpg') }}"
+              alt="Modern compact SUV studio profile"
+              class="hero-car-img"
+            >
+            <div class="floating-quote-card">
+              <div class="fq-top">
+                <span class="fq-badge">Sample Valuation</span>
+                <span class="fq-year mono">2020 Model</span>
+              </div>
+              <div class="fq-model">Compact Diesel SUV &bull; 35,000 km</div>
+              <div class="fq-price mono">₹ 10.42 Lakh</div>
+              <div class="fq-meta">Retains ~70% of showroom value</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Price Calculator Section -->
+    <section class="calculator-section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Resale Price Calculator</span>
+            <h2 class="section-title">Estimate Your Vehicle’s Market Value</h2>
+          </div>
+          <p class="section-sub">
+            Select a quick sample car or enter your own vehicle details to generate a live valuation report.
+          </p>
+        </div>
+
+        <!-- Sample Car Presets -->
+        <div class="preset-row" aria-label="Sample vehicle presets">
+          <span class="preset-heading"><i data-lucide="sparkles"></i> Quick Fill:</span>
+          <button type="button" class="preset-btn" data-preset="swift">Maruti Swift VXi (2019)</button>
+          <button type="button" class="preset-btn" data-preset="creta">Hyundai Creta SX (2020)</button>
+          <button type="button" class="preset-btn" data-preset="city">Honda City ZX (2021)</button>
+        </div>
+
+        <div class="workbench-grid">
+          <!-- Input Form Card -->
+          <div class="card form-panel">
+            <div class="panel-header">
+              <h3>Vehicle Specifications</h3>
+              <span class="panel-badge">All fields required</span>
+            </div>
+
+            <form id="form" novalidate>
+              <div class="inputs-grid">
+                <label class="field">
+                  <span class="field-label">Year of Purchase</span>
+                  <input type="number" name="year" min="1990" max="{{ current_year }}" placeholder="e.g. 2019" required>
+                  <span class="field-note">1990 – {{ current_year }}</span>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Present Showroom Price (Lakhs ₹)</span>
+                  <input type="number" name="present_price" step="0.01" min="0.1" placeholder="e.g. 9.50" required>
+                  <span class="field-note">Current ex-showroom price</span>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Kilometers Driven</span>
+                  <input type="number" name="kms_driven" min="0" placeholder="e.g. 42000" required>
+                  <span class="field-note">Total odometer reading</span>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Previous Owners</span>
+                  <input type="number" name="owner" min="0" max="5" value="0" required>
+                  <span class="field-note">0 = First owner</span>
+                </label>
+              </div>
+
+              <!-- Segmented Controls synced with form inputs -->
+              <div class="segmented-group">
+                <div class="seg-block">
+                  <span class="field-label">Fuel Type</span>
+                  <div class="seg-pills" data-target="fuel_type">
+                    <button type="button" class="seg-pill active" data-value="Petrol">Petrol</button>
+                    <button type="button" class="seg-pill" data-value="Diesel">Diesel</button>
+                    <button type="button" class="seg-pill" data-value="CNG">CNG</button>
+                  </div>
+                  <input type="hidden" name="fuel_type" value="Petrol">
+                </div>
+
+                <div class="seg-block">
+                  <span class="field-label">Seller Type</span>
+                  <div class="seg-pills" data-target="seller_type">
+                    <button type="button" class="seg-pill active" data-value="Dealer">Dealer</button>
+                    <button type="button" class="seg-pill" data-value="Individual">Individual</button>
+                  </div>
+                  <input type="hidden" name="seller_type" value="Dealer">
+                </div>
+
+                <div class="seg-block">
+                  <span class="field-label">Transmission</span>
+                  <div class="seg-pills" data-target="transmission">
+                    <button type="button" class="seg-pill active" data-value="Manual">Manual</button>
+                    <button type="button" class="seg-pill" data-value="Automatic">Automatic</button>
+                  </div>
+                  <input type="hidden" name="transmission" value="Manual">
+                </div>
+              </div>
+
+              <button type="submit" id="btn" class="btn btn-primary btn-lg btn-block">
+                <i data-lucide="gauge"></i>
+                <span id="btnText">Get Resale Valuation</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Valuation Report Card -->
+          <div class="card report-panel">
+            <div id="resultPlaceholder" class="report-empty">
+              <div class="empty-icon">
+                <i data-lucide="file-bar-chart-2"></i>
+              </div>
+              <h3>Valuation Report</h3>
+              <p>
+                Fill in your car’s details on the left or choose a quick-fill preset above to view:
+              </p>
+              <ul class="empty-checklist">
+                <li><i data-lucide="check"></i> Estimated selling price in ₹ Lakh &amp; INR</li>
+                <li><i data-lucide="check"></i> Fair vs. Excellent condition price range</li>
+                <li><i data-lucide="check"></i> Value retention &amp; 5-year depreciation chart</li>
+              </ul>
+            </div>
+
+            <div id="result" class="report-content" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market Trends Section -->
+    <section class="trends-section" id="trends">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Market Benchmarks</span>
+            <h2 class="section-title">What Shapes Used Car Prices in India</h2>
+          </div>
+          <p class="section-sub">Key market dynamics reflected in our regression pricing model.</p>
+        </div>
+
+        <div class="trends-grid">
+          <article class="card trend-card">
+            <div class="trend-icon"><i data-lucide="trending-down"></i></div>
+            <h3>First 3-Year Depreciation</h3>
+            <p>Cars typically lose 20–30% of their showroom value in the first three years, after which the curve flattens out.</p>
+          </article>
+
+          <article class="card trend-card">
+            <div class="trend-icon"><i data-lucide="fuel"></i></div>
+            <h3>Diesel &amp; Automatic Demand</h3>
+            <p>Diesel SUVs and automatic city cars generally command stronger resale retention due to high buyer demand.</p>
+          </article>
+
+          <article class="card trend-card">
+            <div class="trend-icon"><i data-lucide="route"></i></div>
+            <h3>Odometer Sweet Spot</h3>
+            <p>Vehicles under 50,000 km with documented service records consistently sell near the top of their price bracket.</p>
+          </article>
+
+          <article class="card trend-card">
+            <div class="trend-icon"><i data-lucide="users"></i></div>
+            <h3>Single-Owner Advantage</h3>
+            <p>First-owner cars (0 previous owners) attract faster buyer trust and higher offers than multi-owner listings.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depreciation Guide / Methodology -->
+    <section class="guide-section" id="guide">
+      <div class="container">
+        <div class="guide-box card">
+          <div class="guide-left">
+            <span class="section-eyebrow">Valuation Methodology</span>
+            <h2 class="section-title">How Your Estimate Is Calculated</h2>
+            <p>
+              Instead of flat percentage guesswork, MotorValue uses a log-transformed regression pipeline
+              trained on historical Indian car sales data.
+            </p>
+          </div>
+          <div class="guide-steps">
+            <div class="g-step">
+              <span class="g-num mono">01</span>
+              <div>
+                <h4>Age &amp; Log-Scaled Price</h4>
+                <p>Computes exact vehicle age against {{ current_year }} and normalizes showroom price on a logarithmic scale.</p>
+              </div>
+            </div>
+            <div class="g-step">
+              <span class="g-num mono">02</span>
+              <div>
+                <h4>Mileage &amp; Spec Encoding</h4>
+                <p>Weights odometer usage alongside fuel type, transmission, seller channel, and ownership count.</p>
+              </div>
+            </div>
+            <div class="g-step">
+              <span class="g-num mono">03</span>
+              <div>
+                <h4>Calibrated Market Output</h4>
+                <p>Outputs the expected selling price in Lakhs (₹), rounded INR, and a realistic condition spread.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head center">
+          <span class="section-eyebrow">Support &amp; Clarity</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>What should I enter for "Present Showroom Price"?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Enter the current ex-showroom price of the equivalent new model in Lakhs of Rupees (for example, 9.5 for ₹9,50,000).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>What does "0" mean in Previous Owners?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>0 means you are the first owner who bought the car brand new. Enter 1 if you are the second owner, 2 for third owner, etc.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Why is a price range shown alongside the estimate?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Physical condition, tire wear, insurance validity, and city-level demand can shift final sale prices by roughly ±6% around the baseline estimate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#top" class="brand">
+          <span class="brand-mark"><i data-lucide="car"></i></span>
+          <span class="brand-wordmark">Motor<span class="brand-accent">Value</span></span>
+        </a>
+        <p class="footer-desc">
+          Transparent used car resale valuation for Indian buyers and sellers. All figures in Indian Rupees (₹).
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#top">Home</a>
+        <a href="#calculator">Price Calculator</a>
+        <a href="#trends">Market Trends</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#guide">Depreciation Guide</a>
+        <a href="#faq">FAQs</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; {{ current_year }} MotorValue. Built with Flask &amp; Scikit-Learn.</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

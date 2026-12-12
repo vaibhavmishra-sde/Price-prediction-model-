@@ -134,3 +134,110 @@ flowchart TD
     K --> L[Price Report]
     K --> M[Depreciation Chart]
 ```
+### Architecture Components
+
+**1. Presentation Layer**
+- HTML templates provide the user interface.
+- CSS manages application styling and responsiveness.
+- JavaScript handles user interactions and API communication.
+- Chart.js visualizes projected depreciation.
+
+**2. Application Layer**
+- Flask manages HTTP requests and application routing.
+- Validates user-provided vehicle information.
+- Prepares the input data for machine learning inference.
+
+**3. Machine Learning Layer**
+- Loads the previously trained model using Joblib.
+- Applies the same feature transformations used during training.
+- Generates the predicted resale price.
+
+**4. Response Layer**
+- Returns prediction results through JSON.
+- Calculates additional valuation metrics.
+- Displays the results on the frontend.
+
+---
+
+## 🔄 Project Workflow
+
+The project follows these major stages:
+
+```mermaid
+flowchart TD
+    A[Collect Car Dataset] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Train Test Split]
+    D --> E[Train Regression Models]
+    E --> F[Cross Validation]
+    F --> G[Model Comparison]
+    G --> H[Select Best Model]
+    H --> I[Save Model using Joblib]
+    I --> J[Load Model in Flask]
+    J --> K[User Input]
+    K --> L[Prediction]
+    L --> M[Display Results]
+```
+
+### Step 1: Data Preparation
+- Load the CSV dataset using Pandas.
+- Remove duplicate records.
+- Prepare numerical and categorical features.
+
+### Step 2: Feature Engineering
+
+The following transformations are applied:
+
+- `Car_Age`: Current year minus manufacturing year.
+- `Log_Present`: Logarithmic transformation of present price.
+- `Log_Kms`: Logarithmic transformation of kilometres driven.
+
+### Step 3: Model Training
+Three regression algorithms are evaluated:
+
+- Linear Regression
+- Random Forest Regressor
+- Gradient Boosting Regressor
+
+### Step 4: Model Evaluation
+- 80% training data.
+- 20% testing data.
+- Five-fold cross-validation.
+- R² score.
+- Mean Absolute Error (MAE).
+
+The model with the highest average cross-validation R² score is selected.
+
+### Step 5: Model Deployment
+The selected model is serialized using Joblib and loaded into the Flask application for real-time predictions.
+
+---
+
+## 🧠 Machine Learning Architecture
+
+### Algorithms Implemented
+
+| Algorithm | Purpose |
+|---|---|
+| Linear Regression | Establishes a baseline regression model |
+| Random Forest Regressor | Captures nonlinear relationships using multiple decision trees |
+| Gradient Boosting Regressor | Builds an ensemble model by sequentially improving prediction errors |
+
+### Model Pipeline
+
+The machine learning pipeline consists of:
+
+1. ColumnTransformer
+2. OneHotEncoder for categorical features
+3. Numerical features passed through without additional scaling
+4. Regression algorithm
+5. TransformedTargetRegressor
+
+The target variable is transformed using `log1p` and converted back using `expm1`.
+
+### Model Selection
+
+Models are compared using five-fold cross-validation with R² scoring.
+
+The model with the highest cross-validation score is selected and retrained on the complete dataset before being saved.
+

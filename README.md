@@ -241,3 +241,294 @@ Models are compared using five-fold cross-validation with R² scoring.
 
 The model with the highest cross-validation score is selected and retrained on the complete dataset before being saved.
 
+**Evaluation Metrics:**
+
+- R² Score: Measures the model's explanatory performance.
+- Mean Absolute Error: Measures the average absolute prediction error.
+
+Actual evaluation scores should be obtained by running `train_model.py`.
+
+---
+
+## 📂 Dataset Information
+
+The project uses `car_prediction_data.csv`.
+
+**Dataset Size:** 301 records  
+**Total Columns:** 9
+
+### Dataset Features
+
+| Feature | Description |
+|---|---|
+| Car_Name | Name of the vehicle |
+| Year | Manufacturing year |
+| Selling_Price | Historical selling price |
+| Present_Price | Current/original price feature |
+| Kms_Driven | Total kilometres driven |
+| Fuel_Type | Petrol, Diesel, or CNG |
+| Seller_Type | Dealer or Individual |
+| Transmission | Manual or Automatic |
+| Owner | Number of previous owners |
+
+### Target Variable
+
+`Selling_Price`
+
+The target variable represents the historical selling price used to train the regression model.
+
+**Note:** Prices in the application are represented in lakhs of Indian Rupees.
+
+---
+
+## 📁 Project Structure
+
+```text
+car_price_app/
+│
+├── app.py
+│
+├── train_model.py
+│
+├── car_prediction_data.csv
+│
+├── requirements.txt
+│
+├── README.md
+│
+├── model/
+│   └── car_model.pkl
+│
+├── static/
+│   ├── images/
+│   │   └── hero-car.jpg
+│   │
+│   ├── script.js
+│   └── style.css
+│
+└── templates/
+    ├── base.html
+    ├── home.html
+    ├── calculator.html
+    └── index.html
+```
+
+### Important Files
+
+| File | Responsibility |
+|---|---|
+| app.py | Flask application and prediction API |
+| train_model.py | Data preprocessing, model training and evaluation |
+| car_prediction_data.csv | Machine learning dataset |
+| car_model.pkl | Serialized trained model |
+| requirements.txt | Python dependencies |
+| script.js | Frontend interactions and API requests |
+| style.css | Application styling |
+| templates/ | HTML page templates |
+
+---
+
+## 🔌 API Documentation
+
+### Prediction Endpoint
+
+**Endpoint:** `/predict`
+
+**HTTP Method:** `POST`
+
+**Content-Type:** `application/json`
+
+### Request Body
+
+```json
+{
+    "year": 2018,
+    "present_price": 8.5,
+    "kms_driven": 35000,
+    "owner": 0,
+    "fuel_type": "Petrol",
+    "seller_type": "Dealer",
+    "transmission": "Manual"
+}
+```
+
+### Successful Response
+
+```json
+{
+    "price_lakh": 5.25,
+    "price_inr": 525000
+}
+```
+
+*Example response values are illustrative, not verified model output.*
+
+### Error Response
+
+Invalid input returns HTTP status `400`.
+
+```json
+{
+    "error": "Please check your inputs and try again."
+}
+```
+
+### Available Routes
+
+| Route | Method | Description |
+|---|---|---|
+| `/` | GET | Home page |
+| `/calculator` | GET | Car price calculator |
+| `/predict` | POST | Predict car resale price |
+
+---
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Python 3.10 or later.
+- pip package manager.
+- Git.
+- VS Code or another Python IDE.
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to Project Directory
+
+```bash
+cd car_price_app
+```
+
+Make sure you are inside the directory containing `app.py`.
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate Virtual Environment
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
+```
+
+**Linux/macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Train the Machine Learning Model (Optional)
+
+```bash
+python train_model.py
+```
+
+This trains the regression models, compares their cross-validation performance, and saves the selected model inside the `model/` directory.
+
+If you skip this step, make sure the existing `model/car_model.pkl` file is available.
+
+### 7. Run the Flask Application
+
+```bash
+python app.py
+```
+
+### 8. Open the Application
+
+Visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+The application is now ready to use.
+
+---
+
+## 🖥 Application Screens
+
+Add your actual application screenshots here after capturing them.
+
+Suggested screenshots:
+
+| Screenshot | Description |
+|---|---|
+| Home Page | Application landing page |
+| Calculator Page | Vehicle information input form |
+| Prediction Result | Predicted resale price and valuation |
+| Depreciation Chart | Five-year projected resale curve |
+
+Example Markdown:
+
+```markdown
+![Home Page](screenshots/home.png)
+
+![Calculator](screenshots/calculator.png)
+
+![Prediction Result](screenshots/result.png)
+```
+
+---
+
+## 🚀 Future Enhancements
+
+Potential improvements for future versions:
+
+- Add advanced exploratory data analysis.
+- Introduce additional regression algorithms.
+- Improve hyperparameter tuning.
+- Add model performance visualizations.
+- Implement user authentication.
+- Store previous predictions in a database.
+- Add downloadable valuation reports in PDF format.
+- Deploy the application on a cloud platform.
+- Integrate real-time used-car market data.
+- Add explainable AI features using SHAP.
+
+---
+
+## 📚 Learning Outcomes
+
+Through this project, the following concepts are explored:
+
+- Python programming.
+- Data preprocessing and feature engineering.
+- Machine learning regression algorithms.
+- Model evaluation and cross-validation.
+- Scikit-learn pipelines.
+- Model serialization using Joblib.
+- Flask backend development.
+- REST-style API communication.
+- Frontend and backend integration.
+- Interactive data visualization.
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Open a Pull Request.
+
+---

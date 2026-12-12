@@ -532,3 +532,12 @@ Contributions, suggestions, and improvements are welcome.
 5. Open a Pull Request.
 
 ---
+---
+
+<p align="center">
+  Developed with ❤️ using Python, Machine Learning and Flask.
+</p>
+
+<p align="center">
+  ⭐ If you find this project useful, consider giving it a star!
+</p>

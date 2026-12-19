@@ -9,6 +9,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.compose import TransformedTargetRegressor
 from sklearn.preprocessing import OneHotEncoder
 
+
 CURRENT_YEAR = 2026
 df = pd.read_csv("car_prediction_data.csv").drop_duplicates()
 df["Car_Age"] = CURRENT_YEAR - df["Year"]
